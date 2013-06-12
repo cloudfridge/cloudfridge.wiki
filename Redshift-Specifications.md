@@ -1,6 +1,6 @@
 # Redshift Specifications
 
-The Redshift board is the control and sensing hardware for Cloudfridge and it is used in combination with the CPU and Communication board [Stardust](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications).
+The Redshift board is the control, power measurement and sensing hardware for Cloudfridge, and it is used in combination with the CPU and Communication board [Stardust](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications).
 
 Redshift has the ability to control and monitor four independent electric loads, and to monitor an additional two loads. It is also used to acquire data from temperature, humidity and door opening sensors, and to accommodate for other kind of sensors for future experimentations.
 
