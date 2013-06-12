@@ -1,5 +1,5 @@
 CloudFridge is an open source operating system for refrigeration systems.
 
-## Index
+## Wiki Index
 
 * [Hardware Specification](https://github.com/cloudfridge/cloudfridge/wiki/Hardware-Specifications)
