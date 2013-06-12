@@ -12,14 +12,18 @@ Redshift has the ability to control and monitor four independent electric loads,
 * 2 NTC thermocouple inputs
 * 2 hall-effect door opening sensors inputs
 * 1-Wire interface connectors
-* LCD display interface 
+* 1 Parallel LCD display interface 
 * On-board power supply (1 A)
 
 The Redshift board is powered by a single 110 VAC circuit. 
 
+### Power and Meters
+
 Power is provided to 4 independent metered circuits that are also controlled by one of the on-board relays. Current is measured on these 4 circuits by a hall-effect current sensor, built into the board. These 4 circuits are meant to provide power to the refrigeration system components: compressor and condensing unit, evaporator, defrost and for an additional compressor or other component.
 
 The two additional power meters can be used to acquire total power consumption to take in account of lights or other power usage that is not metered individually, or for metering other systems external to the refrigeration unit.
+
+### Sensors
 
 
 
