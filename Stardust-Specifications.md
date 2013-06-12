@@ -16,7 +16,7 @@ In the Cloudfridge project, while the [Redshift](https://github.com/cloudfridge/
 * Peripherals: SPI, I2C, I2S, GPIO, UART
 * IR input sensor
 
-The antenna is integrated in the WICED module. A 10-pin JTAG connector is used on Stardust for firmware programming.
+The antenna is integrated in the WICED module. A 10-pin JTAG connector is used on Stardust for firmware programming. JTAG adapters used is the [Olimex ARM-USB Tiny](https://www.olimex.com/Products/ARM/JTAG/ARM-USB-TINY/) in combination with the [ARM-JTAG-20-10](https://www.olimex.com/Products/ARM/JTAG/ARM-JTAG-20-10/) cable adapter.
 
 ## Board connector pinout
 <table>
