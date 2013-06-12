@@ -19,11 +19,11 @@ The Redshift board is powered by a single 110 VAC circuit.
 
 ### Power and Meters
 
-Power is provided to 4 independent metered circuits that are also controlled by one of the on-board relays. Current is measured on these 4 circuits by a hall-effect current sensor, built into the board. These 4 circuits are meant to provide power to the refrigeration system components: compressor and condensing unit, evaporator, defrost and for an additional compressor or other component.
+Power is provided to 4 independent metered circuits that are also controlled by one of the on-board relays. Current is measured on these 4 circuits by a hall-effect current sensor, built into the board. These 4 circuits are meant to provide power to the refrigeration system components: compressor and condensing unit, evaporator fan, defrost unit, and for an additional compressor or other component.
 
-The two additional power meters can be used to acquire total power consumption to take in account of lights or other power usage that is not metered individually, or for metering other systems external to the refrigeration unit.
+The two additional power meters can be used to acquire total power consumption of the system to take in account of lights or other power usage that is not metered individually, or to acquire power usage of other systems external to the refrigeration unit.
 
 ### Sensors
 
-
+Two thermocouple NTP sensors can be connected directly into the board. Other digital temperature and humidity sensors, such as the Visible Energy TH-Sensor or T-Sensor, are connected to the [1-Wire interface](http://www.maximintegrated.com/app-notes/index.mvp/id/1796). The 1-Wire bus can be used for connecting many daisy-chained sensors, even to distances larger than 20m.
 
