@@ -27,3 +27,6 @@ The two additional power meters can be used to acquire total power consumption o
 
 Two thermocouple NTP sensors can be connected directly into the board. Other digital temperature and humidity sensors, such as the Visible Energy TH-Sensor or T-Sensor, are connected to the [1-Wire interface](http://www.maximintegrated.com/app-notes/index.mvp/id/1796). The 1-Wire bus can be used for connecting many daisy-chained sensors, even to distances larger than 20m.
 
+Two door opening sensors are connected if available, to the I/O inputs on the board.
+
+
