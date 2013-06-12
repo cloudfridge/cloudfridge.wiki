@@ -8,7 +8,7 @@ In the Cloudfridge project, while the [Redshift](https://github.com/cloudfridge/
 
 ## Main Features
 
-* Single band 2.4GHZ IEE 802.11b/g/n
+* Single band 2.4GHZ IEEE 802.11b/g/n
 * ARM 32-bit Cortex-M3 CPU @120 MHz
 * 128 kB SRAM
 * 1 Mbit Flash memory in the CPU
