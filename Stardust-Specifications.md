@@ -14,6 +14,7 @@ In the Cloudfridge project, while the [Redshift](https://github.com/cloudfridge/
 * 1 Mbit Flash memory in the CPU
 * 8 Mbit extended SPI Flash in the module
 * Peripherals: SPI, I2C, I2S, GPIO, UART
+* IR input sensor
 
 The antenna is integrated in the WICED module. A 10-pin JTAG connector is used on Stardust for firmware programming.
 
