@@ -2,7 +2,9 @@
 
 Stardust is the CPU and Communication board for the Cloudfridge project. It is composed of a [Broadcom WICED](http://www.broadcom.com/products/wiced/wifi/) wireless module featuring the Broadcom BCM43362 WiFi chip and a ST STM32F20 CPU.
 
-Stardust is a "stamp" size module with a 30-pin connector that is made as a stand-alone, piggy-back board to accommodate a variety of relay and sensor boards. While the Redshift relay and sensor board covers a variety of refrigeration equipment, we expect the need for different relay and sensor boards in the future.
+Stardust is a "stamp" size module with a 30-pin connector that is made as a stand-alone, piggy-back board to accommodate a variety of relay and sensor boards. 
+
+In the Cloudfridge project, while the [Redshift](https://github.com/cloudfridge/cloudfridge/wiki/_new?wiki[name]=Redshift%20Specifications) relay and sensor board covers a variety of refrigeration equipment, we expect the need for different relay and sensor boards in the future.
 
 ## Main Features
 
