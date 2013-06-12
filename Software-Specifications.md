@@ -7,4 +7,4 @@ On the other hand, the cloud software used in Cloudfridge is quite sophisticated
 * Visible Energy's _Cometa_ cloud communication platform (www.cometa.io)
 * _Meteor_ as data repository, including devices metadata
 * _Astro_ the Cloudfridge-OS for executing control methods
-* _Stardome_ as Web front-end and Cloudfridge development console
+* _Stardome_ as Web application support server and Cloudfridge development console
