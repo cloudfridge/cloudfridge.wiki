@@ -20,6 +20,7 @@ The antenna is integrated in the WICED module. A 10-pin JTAG connector is used o
 
 ## Board connector pinout
 <table>
+ <table>
   <tr><th>PIN</th><th>Function</th></tr>
   <tr><td>1</td><td>GND</td></tr>
   <tr><td>2</td><td>GND</td></tr>
@@ -36,6 +37,8 @@ The antenna is integrated in the WICED module. A 10-pin JTAG connector is used o
   <tr><td>13</td><td> I2C SCL </td></tr>
   <tr><td>14</td><td> RELAY1_RST </td></tr>
   <tr><td>15</td><td>I2C SDA</td></tr>
+ </table>
+ <table>
   <tr><td>16</td><td> RELAY1_SET </td></tr>
   <tr><td>17</td><td> RELAY2_SET </td></tr>
   <tr><td>18</td><td> RELAY2_RST </td></tr>
