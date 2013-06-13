@@ -2,7 +2,7 @@
 * [_Stardust_ CPU and Communication Board](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications)
 * [_Redshift_ Control and Sensing Board](https://github.com/cloudfridge/cloudfridge/wiki/Redshift-Specifications)
 
-### Software Specifications
+### [Software Specifications](https://github.com/cloudfridge/cloudfridge/wiki/Software-Specifications)
 * Embedded Software
 * [_Cometa_ Cloud Infrastructure](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-Cloud-Infrastructure)
 * _sMAP_ Data Repository
