@@ -6,7 +6,7 @@ _Cometa_ is an edge server that maintains long-lived, bi-directional HTTP(S) con
 A device that _subscribes_ to a registered _Cometa_ application allows the associated application server to securely send messages _published_ to the device's unique ID communication channel. A message received by the device results in a action by the device and in a response message, that is sent back to the _Cometa_ server and relayed to the application server in a synchronous HTTP operation. This way _Cometa_ delivers low-latency, one-to-one messages between your application server and enabled devices regardless of NAT and firewalls.
 
 ## Interaction Model
-_Cometa_ can deliver a message from Web application like _Stardust_ or _Astro_ to a remote refrigerator controller device behind a NAT at any time, not only in response to an HTTP request. The data is delivered over a single, long-lived connection, opened when an authorized device subscribes to _Cometa_.
+_Cometa_ can deliver a message from Web applications such as Cloudfridge front-end _Stardome_ or Cloudfridge OS _Astro_, to a remote refrigerator controller device behind a NAT at any time, not only in response to an HTTP request from the device. The data is delivered over a single, long-lived connection, opened when an authorized device subscribes to _Cometa_.
 
 The following diagram shows the simple publish-subscribe interaction model of _Cometa_ with devices and the publishing application server:
 
