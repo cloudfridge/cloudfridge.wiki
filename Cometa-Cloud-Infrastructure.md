@@ -11,3 +11,13 @@ _Cometa_ can deliver a message from Web applications such as Cloudfridge front-e
 The following diagram shows the simple publish-subscribe interaction model of _Cometa_ with devices and the publishing application server:
 
 ![Interaction](http://www.websequencediagrams.com/cgi-bin/cdraw?lz=CnBhcnRpY2lwYW50IERldmljZQAGDVdlYkFwcGxpY2F0aW9uACENQ29tZXRhCgAvBi0-AAkGOiBTdWJzY3JpYmUKbm90ZSByaWdodCBvZgA6ECAgICBTZXJ2ZXIgaGFzIG1lc3NhZ2UgZm9yAIB_CGVuZCBub3RlCgB2DgBgClB1Ymxpc2ggKAA2BykKAIENBi0-AIFDBjoADwsAfg4AgWIHICAgIFByb2NlcwB4CQBsCgCBSBAocmVzcG9ucwBcCwCCDw4AFg0AgVAsAFEIIGZyb20AgW0R&s=napkin)
+
+## Use in Cloudfridge
+The REST API is the way devices and application servers interact with the _Cometa_ edge server.
+
+The _Cometa_ API is hosted at api.cometa.io and must be accessed via HTTP or HTTPS. Parameters are provided in the query string, with exception of the message in the publish HTTP POST method, that is in the POST body instead.
+
+The firmware of a Cloudfridge refrigerator controller board, such as Reshift, connects to a _Cometa_ server at startup and keeps the connection open all the time. The firmware will send upstream sensors data readings at regular intervals to Cloudfridge data repository _sMAP Archiver_, and it will be able to execute control and configuration commands when received from either the Cloudfridge OS _Astro_ or the front-end _Stardome_.
+
+
+
