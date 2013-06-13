@@ -1,5 +1,5 @@
 # Cometa Cloud Infrastructure
-Cloudfridge is using Visible Energy's _Cometa_ cloud infrastructure (www.cometa.io) for real-time, secure 2-way communication between refrigerator control boards and the Cloudfridge components. _Cometa_ is a crucial infrastructure component in Cloudfridge because a refrigerator control board needs to communicate with all other Cloudfridge server-based components.
+Cloudfridge is using Visible Energy's proprietary _Cometa_ cloud infrastructure (www.cometa.io) for real-time, secure 2-way communication between refrigerator control boards and the Cloudfridge components. _Cometa_ is the communication backbone of a Cloudfridge because a refrigerator control board needs to communicate with all other Cloudfridge server-based components to work as expected.
 
 _Cometa_ is an edge server that maintains long-lived, bi-directional HTTP(S) connections to remote devices with a simple publish-subscribe interaction pattern. It offers a hosted API that is used by both the firmware in a device and in the application server that intends to communicate with the device.
 
