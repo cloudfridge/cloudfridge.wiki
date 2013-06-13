@@ -17,7 +17,7 @@ The REST API is the way devices and application servers interact with the _Comet
 
 The _Cometa_ API is hosted at api.cometa.io and must be accessed via HTTP or HTTPS. Parameters are provided in the query string, with exception of the message in the publish HTTP POST method, that is in the POST body instead.
 
-The firmware of a Cloudfridge refrigerator controller device, such as the Reshift board, connects to a _Cometa_ server at startup and keeps the connection open all the time. The firmware will send upstream sensors data readings at regular intervals upstream to _Cometa_, that is then configured to post it through a Webhook to the Cloudfridge data repository _sMAP Archiver_. A Redshift board needs also to receive messages from both the Cloudfridge OS _Astro_ and the user's front-end _Stardome_, execute commands contained in the messages and reply with meaningful data readings or status.
+The firmware of a Cloudfridge refrigerator controller device, such as the Redshift board, connects to a _Cometa_ server at startup and keeps the connection open all the time. The firmware will send upstream sensors data readings at regular intervals upstream to _Cometa_, that is then configured to post it through a Webhook to the Cloudfridge data repository _sMAP Archiver_. A Redshift board needs also to receive messages from both the Cloudfridge OS _Astro_ and the user's front-end _Stardome_, execute commands contained in the messages and reply with meaningful data readings or status.
 
 _Cometa_ is able to deliver messages and commands from a Cloudfridge server components to refrigerator controller boards and to receive a reply message in less than 40 milliseconds, even with hundred of thousands of devices simultaneously connected.
 
