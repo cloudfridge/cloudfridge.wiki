@@ -4,7 +4,7 @@
 
 ### Software Specifications
 * Embedded Software
-* Cometa Cloud Infrastructure
-* Meteor Data Repository
-* Atro Cloudfridge OS
-* Stardome Development Console
+* _Cometa_ Cloud Infrastructure
+* _sMAP_ Data Repository
+* _Astro_ Cloudfridge OS
+* _Stardome_ Development Console
