@@ -21,7 +21,7 @@ The antenna is integrated in the WICED module. A 10-pin JTAG connector is used o
 ## Board PCB
 Dimensions: 50.80 x 38.10 mm
 
-![Board](http://www.cloudfridge.io/images/stardust-pcb-v1-0.png)
+![Board](https://raw.github.com/cloudfridge/cloudfridge/master/docs/stardust-pcb-v1-0.png)
 
 [Download PDF](https://github.com/cloudfridge/cloudfridge/blob/master/docs/stardust-pcb-v1-0.pdf)
 
