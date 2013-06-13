@@ -19,6 +19,5 @@ The _Cometa_ API is hosted at api.cometa.io and must be accessed via HTTP or HTT
 
 The firmware of a Cloudfridge refrigerator controller board, such as Reshift, connects to a _Cometa_ server at startup and keeps the connection open all the time. The firmware will send upstream sensors data readings at regular intervals to Cloudfridge data repository _sMAP Archiver_, and it will be able to execute control and configuration commands when received from either the Cloudfridge OS _Astro_ or the front-end _Stardome_.
 
-Cometa HTTP REST API.
-
+[Reference Cometa HTTP REST API.](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-HTTP-REST-API)
 
