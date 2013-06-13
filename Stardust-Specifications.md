@@ -18,6 +18,11 @@ In the Cloudfridge project, while the [Redshift](https://github.com/cloudfridge/
 
 The antenna is integrated in the WICED module. A 10-pin JTAG connector is used on Stardust for firmware programming. JTAG adapters used is the [Olimex ARM-USB Tiny](https://www.olimex.com/Products/ARM/JTAG/ARM-USB-TINY/) in combination with the [ARM-JTAG-20-10](https://www.olimex.com/Products/ARM/JTAG/ARM-JTAG-20-10/) cable adapter.
 
+## Board PCB
+![Board](http://www.cloudfridge.io/images/stardust-pcb-v1.png)
+
+[Download PDF](https://github.com/cloudfridge/cloudfridge/blob/master/docs/stardust-pcb-v1-0.pdf)
+
 ## Board connector pinout
 <table>
  <tr><td>
