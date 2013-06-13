@@ -21,5 +21,5 @@ The firmware of a Cloudfridge refrigerator controller device, such as the Reshif
 
 _Cometa_ is able to deliver messages and commands from a Cloudfridge server components to refrigerator controller boards and to receive a reply message in less than 40 milliseconds, even with hundred of thousands of devices simultaneously connected.
 
-[More info: Cometa HTTP REST API.](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-HTTP-REST-API)
+More info: [Cometa HTTP REST API.](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-HTTP-REST-API)
 
