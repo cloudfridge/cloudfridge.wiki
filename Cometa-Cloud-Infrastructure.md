@@ -1,5 +1,5 @@
 # Cometa Cloud Infrastructure
-Cloudfridge is using Visible Energy's _Cometa_ cloud infrastructure (www.cometa.io) for real-time, secure 2-way communication between refrigerator control boards and the Cloudfridge OS _Astro_ and the Application Server _Stardome_.
+Cloudfridge is using Visible Energy's _Cometa_ cloud infrastructure (www.cometa.io) for real-time, secure 2-way communication between refrigerator control boards and the Cloudfridge components. _Cometa_ is a crucial infrastructure component in Cloudfridge because a refrigerator control board needs to communicate with all other Cloudfridge server-based components.
 
 _Cometa_ is an edge server that maintains long-lived, bi-directional HTTP(S) connections to remote devices with a simple publish-subscribe interaction pattern. It offers a hosted API that is used by both the firmware in a device and in the application server that intends to communicate with the device.
 
@@ -17,7 +17,9 @@ The REST API is the way devices and application servers interact with the _Comet
 
 The _Cometa_ API is hosted at api.cometa.io and must be accessed via HTTP or HTTPS. Parameters are provided in the query string, with exception of the message in the publish HTTP POST method, that is in the POST body instead.
 
-The firmware of a Cloudfridge refrigerator controller board, such as Reshift, connects to a _Cometa_ server at startup and keeps the connection open all the time. The firmware will send upstream sensors data readings at regular intervals to Cloudfridge data repository _sMAP Archiver_, and it will be able to execute control and configuration commands when received from either the Cloudfridge OS _Astro_ or the front-end _Stardome_.
+The firmware of a Cloudfridge refrigerator controller device, such as the Reshift board, connects to a _Cometa_ server at startup and keeps the connection open all the time. The firmware will send upstream sensors data readings at regular intervals upstream to _Cometa_, that is then configured to post it through a Webhook to the Cloudfridge data repository _sMAP Archiver_. A Redshift board needs also to receive messages from both the Cloudfridge OS _Astro_ and the user's front-end _Stardome_, execute commands contained in the messages and reply with meaningful data readings or status.
+
+_Cometa_ is able to deliver messages and commands from a Cloudfridge server components to refrigerator controller boards and to receive a reply message in less than 40 milliseconds, even with hundred of thousands of devices simultaneously connected.
 
 [Detailed Cometa HTTP REST API.](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-HTTP-REST-API)
 
