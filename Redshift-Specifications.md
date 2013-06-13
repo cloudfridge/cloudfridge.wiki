@@ -30,5 +30,8 @@ Two thermocouple NTP sensors can be connected directly into the board. Other dig
 
 Two door opening sensors are connected when available, to the GPIO inputs of the board.
 
+### Block Diagram
+![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/redshift-block-diagram.png)
+
 ### Board PCB
 _TODO_
