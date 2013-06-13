@@ -29,4 +29,5 @@ Two thermocouple NTP sensors can be connected directly into the board. Other dig
 
 Two door opening sensors are connected if available, to the I/O inputs on the board.
 
-
+### Board PCB
+_TODO_
