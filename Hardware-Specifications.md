@@ -6,3 +6,4 @@ Cost objective for the Cloudfridge hardware is to be less than $50 to build, eve
 
 * [Stardust CPU and Communication Board](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications)
 * [Redshift Control and Sensing Board](https://github.com/cloudfridge/cloudfridge/wiki/Redshift-Specifications)
+* Sensors
