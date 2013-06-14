@@ -152,90 +152,91 @@ The query resource is used to discover what tags are present and their values. C
 it returns a list of distinct tags which are known about. If one of those tag values is 
 appended to the path, it will return a list of distinct tag values.
 
-`$ curl http://ard.cloudfridge.io:8079/api/query
-["Metadata/Location/City", "Metadata/SourceName", "Path", "Properties/ReadingType", 
-"Properties/Timezone", "Properties/UnitofMeasure"] ...`
+    $ curl http://ard.cloudfridge.io:8079/api/query
+    ["Metadata/Location/City", "Metadata/SourceName", "Path", "Properties/ReadingType", 
+    "Properties/Timezone", "Properties/UnitofMeasure"] ...
 
 The only special tag is the uuid tag; it will return the uuid of streams matching the query.
 
 To avoid generating a huge result set, it's possible to request the tags for a particular 
 stream by specifying a uuid; that's guaranteed to match only one stream.
 
-`$ curl http://ard.cloudfridge.io:8079/api/tags/uuid/81bba727-36b1-49e8-9489-7cb3682cc963 | jprint
-[
-  {
-    "Metadata": {
-      "Device": {
-        "DeviceID": "235a75b236a7c9ee", 
-        "MAC": "0c2a69000810", 
-        "Model": "Nebula", 
-        "Name": "Beverage Air Cooler", 
-        "Version": "0.3"
-      }, 
-      "Location": {
-        "City": "Palo Alto", 
-        "Description": "Office Palo Alto", 
-        "Lat": "37.444889", 
-        "Lon": "-122.118124", 
-        "State": "CA", 
-        "Street": "2666 East Bayshore Rd", 
-        "Zip": "94303"
-      }, 
-      "Refrigerator": {
-        "Manufacturer": "Beverage Air", 
-        "Method": "Factory", 
-        "Model": "UCR27A", 
-        "Power": "1/6", 
-        "Type": "cooler", 
-        "Volume": "7.3"
-      }, 
-      "Sensor": {
-        "Interface": "Built-in", 
-        "Model": "HIH-5030", 
-        "SerialNumber": "235a75b236a7c9ee", 
-        "Type": "ambient humidity", 
-        "Version": "1.0"
-      }, 
-      "SourceName": "Ambient Humidity"
-    }, 
-    "Path": "/cloudfridge/Nebula-235a75b236a7c9ee/ambient_humidity", 
-    "Properties": {
-      "ReadingType": "double", 
-      "Timezone": "America/Los_Angeles", 
-      "UnitofMeasure": "Percent"
-    }, 
-    "uuid": "81bba727-36b1-49e8-9489-7cb3682cc963"
-  }
-]`
+    $ curl http://ard.cloudfridge.io:8079/api/tags/uuid/81bba727-36b1-49e8-9489-7cb3682cc963 | jprint
+    [
+      {
+        "Metadata": {
+          "Device": {
+            "DeviceID": "235a75b236a7c9ee", 
+            "MAC": "0c2a69000810", 
+            "Model": "Nebula", 
+            "Name": "Beverage Air Cooler", 
+            "Version": "0.3"
+          }, 
+          "Location": {
+            "City": "Palo Alto", 
+            "Description": "Office Palo Alto", 
+            "Lat": "37.444889", 
+            "Lon": "-122.118124", 
+            "State": "CA", 
+            "Street": "2666 East Bayshore Rd", 
+            "Zip": "94303"
+          }, 
+          "Refrigerator": {
+            "Manufacturer": "Beverage Air", 
+            "Method": "Factory", 
+            "Model": "UCR27A", 
+            "Power": "1/6", 
+            "Type": "cooler", 
+            "Volume": "7.3"
+          }, 
+          "Sensor": {
+            "Interface": "Built-in", 
+            "Model": "HIH-5030", 
+            "SerialNumber": "235a75b236a7c9ee", 
+            "Type": "ambient humidity", 
+            "Version": "1.0"
+          }, 
+          "SourceName": "Ambient Humidity"
+        }, 
+        "Path": "/cloudfridge/Nebula-235a75b236a7c9ee/ambient_humidity", 
+        "Properties": {
+          "ReadingType": "double", 
+          "Timezone": "America/Los_Angeles", 
+          "UnitofMeasure": "Percent"
+        }, 
+        "uuid": "81bba727-36b1-49e8-9489-7cb3682cc963"
+      }
+    ]
 
-`$ curl 'http://ard.cloudfridge.io:8079/api/data/uuid/d24325e6-1d7d-11e2-ad69-a7c2fa8dba61?starttime=1370571900000&endtime=1370714766000' | jprint
-[
-  {
-    "Readings": [ 
-      [
-        1370646598000.0, 
-        333.0
-      ], 
-      [
-        1370646798000.0, 
-        242.0
-      ], 
-      [
-        1370646898000.0, 
-        333.0
-      ], 
-      [
-        1370647397000.0, 
-        10.0
-      ], 
-      [
-        1370647398000.0, 
-        11.0
-      ]
-    ], 
-    "uuid": "d24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
-  }
-]`
+
+    $ curl 'http://ard.cloudfridge.io:8079/api/data/uuid/d24325e6-1d7d-11e2-ad69-a7c2fa8dba61?starttime=1370571900000&endtime=1370714766000' | jprint
+    [
+      {
+        "Readings": [ 
+          [
+            1370646598000.0, 
+            333.0
+          ], 
+          [
+            1370646798000.0, 
+            242.0
+          ], 
+          [
+            1370646898000.0, 
+            333.0
+          ], 
+          [
+            1370647397000.0, 
+            10.0
+          ], 
+          [
+            1370647398000.0, 
+            11.0
+          ]
+        ], 
+        "uuid": "d24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+      }
+    ]
 
 To remove data use the key parameter in a POST:
 
