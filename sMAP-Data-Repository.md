@@ -88,7 +88,6 @@ safe to re-send all metadata for a device.
 
 Metadata and Timeseries in a device Collection hierarchy:
 
-
     Metadata
         |
         |- SourceName
@@ -131,3 +130,4 @@ Metadata and Timeseries in a device Collection hierarchy:
         |     |- Timezone
         |     |- UnitofMeasure
         |     |- ReadingType
+
