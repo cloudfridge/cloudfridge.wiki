@@ -5,6 +5,6 @@
 ### [Software Specifications](https://github.com/cloudfridge/cloudfridge/wiki/Software-Specifications)
 * Embedded Software
 * [_Cometa_ Cloud Infrastructure](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-Cloud-Infrastructure)
-* _sMAP_ Data Repository
+* [_sMAP_ Data Repository](https://github.com/cloudfridge/cloudfridge/wiki/sMAP-Data-Repository)
 * _Astro_ Cloudfridge OS
 * _Stardome_ Development Console
