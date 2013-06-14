@@ -6,7 +6,7 @@ Cloudfridge software architecture is based on the choice to have in the cloud in
 On the other hand, the embedded software in the hardware devices used at the premises used to control and monitor the refrigeration equipment, is limited to provide efficient communication with the cloud infrastructure and nothing else.
 
 On the other hand, the cloud software used in Cloudfridge is quite sophisticated and is composed of:
-* [_Cometa_ Cloud Platform for real-time communication](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-Cloud-Infrastructure)
+* [_Cometa_ Cloud Platform for device real-time communication](https://github.com/cloudfridge/cloudfridge/wiki/Cometa-Cloud-Infrastructure)
 * [_sMAP Archiver_ Data Repository, sensor readings and devices metadata](https://github.com/cloudfridge/cloudfridge/wiki/sMAP-Data-Repository)
 * _Astro_ the Cloudfridge OS Kernel for operating refrigeration systems
 * _Stardome_ Web Application Server and hosting the Cloudfridge Development Console
