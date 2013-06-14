@@ -267,64 +267,67 @@ Queries can be executed in two ways: 1) as body of a POST request to `http://ard
     http://ard.cloudfridge.io:8079/api/query?
 
     [
- 
-`     "2666 East Bayshore"
-1 (3 ms)
-]`
-`smap > select distinct Metadata/Location/City
-http://ard.cloudfridge.io:8079/api/query?
-[
-  "Palo Alto"
-1 (5 ms)
-]`
-`smap > select data before now limit 1 where Metadata/SourceName = "2666 East Bayshore"
-http://ard.cloudfridge.io:8079/api/query?
-[
-  {
-    "Readings": [
-      [
-        "Fri Jun  7 23:23:18 2013", 
-        11.0
-      ]
-    ], 
-    "uuid": "d24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
-  }, 
-  {
-    "Readings": [
-      [
-        "Sat Jun  8 16:55:29 2013", 
-        333.0
-      ]
-    ], 
-    "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
-  }
-2 (6 ms)
-]`
-`smap >select data in (now -2hours, now) where uuid="a24325e6-1d7d-11e2-ad69-a7c2fa8dba61" http://ard.cloudfridge.io:8079/api/query?
-[
-  {
-    "Readings": [
-      [
-        "Sat Jun  8 16:50:29 2013", 
-        333.0
-      ], 
-      [
-        "Sat Jun  8 16:53:43 2013", 
-        142.0
-      ], 
-      [
-        "Sat Jun  8 16:55:23 2013", 
-        142.0
-      ], 
-      [
-        "Sat Jun  8 16:55:29 2013", 
-        333.0
-      ]
-    ], 
-    "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
-  }
-1 (5 ms)
-]`
+         "2666 East Bayshore"
+    1 (3 ms)
+    ]
+
+    smap > select distinct Metadata/Location/City
+    http://ard.cloudfridge.io:8079/api/query?
+    [
+      "Palo Alto"
+    1 (5 ms)
+    ]
+
+    smap > select data before now limit 1 where Metadata/SourceName = "2666 East Bayshore"
+    http://ard.cloudfridge.io:8079/api/query?
+    [
+      {
+        "Readings": [
+          [
+            "Fri Jun  7 23:23:18 2013", 
+            11.0
+          ]
+        ], 
+        "uuid": "d24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+      }, 
+      {
+        "Readings": [
+          [
+            "Sat Jun  8 16:55:29 2013", 
+            333.0
+          ]
+        ], 
+        "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+      }
+    2 (6 ms)
+    ]
+
+    smap >select data in (now -2hours, now) where uuid="a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+    http://ard.cloudfridge.io:8079/api/query?
+    [
+      {
+        "Readings": [
+          [
+            "Sat Jun  8 16:50:29 2013", 
+            333.0
+          ], 
+          [
+            "Sat Jun  8 16:53:43 2013", 
+            142.0
+          ], 
+          [
+            "Sat Jun  8 16:55:23 2013", 
+            142.0
+          ], 
+          [
+            "Sat Jun  8 16:55:29 2013", 
+            333.0
+          ]
+        ], 
+        "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+      }
+    1 (5 ms)
+    ]
 
 Full documentation at the location:
 
