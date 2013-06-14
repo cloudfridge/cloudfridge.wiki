@@ -334,7 +334,7 @@ Full documentation at the location:
 https://code.google.com/p/smap-data/wiki/ArdQuery
 
 The query language allows you to optionally filter the time-series data before returning it to the client.
-This is similar to a "Reduce" function in a "Map-Reduce" query.
+(This is similar to a "Reduce" function in a "Map-Reduce" query in Couchbase).
 
 For more information on ARD Operators:
 
