@@ -131,3 +131,196 @@ Metadata and Timeseries in a device Collection hierarchy:
         |     |- UnitofMeasure
         |     |- ReadingType
 
+Data Repository HTTP API
+==
+
+ARD provides an HTTP API at port 8079.
+
+`~$ curl http://ard.cloudfridge.io:8079/
+{"Contents": ["add", "api", "republish"]}`
+
+Top level resources
+===
+The two top level resources are `add` and `api`. 
+
+With a subscription API key (generated with the sMAP PowerDB2 front-end), is possible
+to post valid objects to the location: `http://ard.cloudfridge.io:8079/add/[key]'
+
+These objects should be maps whose keys are resource paths on the sMAP source, and whose values are Timeseries objects following the proper schema. 
+
+ARD will return an HTTP 200 OK code if the data and tags were successfully entered into the databases.
+
+`$ curl http://ard.cloudfridge.io:8079/api
+{"Contents": ["streams", "query", "data", "next", "prev", "tags", "operators"]}`
+
+ARD Query API
+===
+The query resource is used to discover what tags are present. Called with no arguments, 
+it returns a list of distinct tags which are known about. If one of those tag values is 
+appended to the path, it will return a list of distinct tag values.
+
+`$ curl http://localhost:8079/api/query
+["Metadata/Location/City", "Metadata/SourceName", "Path", "Properties/ReadingType", 
+"Properties/Timezone", "Properties/UnitofMeasure"]`
+
+The only special tag is the uuid tag; it will return the uuid of streams matching the query.
+
+To avoid generating a huge result set, it's possible to request the tags for a particular 
+stream by specifying a uuid; that's guaranteed to match only one stream.
+
+`$ curl http://localhost:8079/api/tags/uuid/a24325e6-1d7d-11e2-ad69-a7c2fa8dba6a
+[
+  {
+    "Metadata": {
+      "Location": {
+        "City": "Palo Alto"
+      }, 
+      "Source Name": "Office Fridge1"
+    }, 
+    "Path": "/cloudfridge/channel0", 
+    "Properties": {
+      "ReadingType": "double", 
+      "Timezone": "America/Los_Angeles", 
+      "UnitofMeasure": "Watt"
+    }, 
+    "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba6a"
+  }
+]`
+
+`$ curl 'http://localhost:8079/api/data/uuid/d24325e6-1d7d-11e2-ad69-a7c2fa8dba61?starttime=1370571900000&endtime=1370714766000'
+[
+  {
+    "Readings": [ 
+      [
+        1370646598000.0, 
+        333.0
+      ], 
+      [
+        1370646798000.0, 
+        242.0
+      ], 
+      [
+        1370646898000.0, 
+        333.0
+      ], 
+      [
+        1370647397000.0, 
+        10.0
+      ], 
+      [
+        1370647398000.0, 
+        11.0
+      ]
+    ], 
+    "uuid": "d24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+  }
+]`
+
+To remove data use the key parameter in a POST:
+
+POST to:
+    http://service.cometa.io:8079/api/query?key=WGbzpRDwaWX60dGrIsk8RywWwHlQdG29R24B
+
+body:
+    delete where Path="/cloudfridge/channel10"
+
+Interesting queries:
+
+$ curl http://service.cometa.io:8079/api/tags/uuid/9977b4bd-6bec-4a30-835b-86c51591a10a
+
+$ curl http://service.cometa.io:8079/api/data/Metadata__Device__DeviceID/235a75b236a7c9ee?startime=0&endtime=1
+
+The Archiver Daemon (ARD) HTTP API is documented at the location:
+
+
+https://code.google.com/p/smap-data/wiki/ArdApi
+
+ARD Query Language
+===
+
+For more complicated queries, a simple query language is available in ARD.
+
+The language supports select, delete, and set operations; there is no need to refer to particular 
+table since there is only one flat datastore. The select operation may be performed by anyone, and by 
+default queries all public streams; the mutation operations delete and set will only operate on 
+streams where the request includes an API key.
+
+Queries can be executed in two ways:
+- as body of a POST request to http://localhost:8079/api/query
+- using the interactive tool, smap-query
+
+`smap >select distinct Metadata/SourceName
+http://localhost:8079/api/query?
+[
+  "2666 East Bayshore"
+1 (3 ms)
+]`
+
+`smap > select distinct Metadata/Location/City
+http://localhost:8079/api/query?
+[
+  "Palo Alto"
+1 (5 ms)
+]`
+
+`smap > select data before now limit 1 where Metadata/SourceName = "2666 East Bayshore"
+http://localhost:8079/api/query?
+[
+  {
+    "Readings": [
+      [
+        "Fri Jun  7 23:23:18 2013", 
+        11.0
+      ]
+    ], 
+    "uuid": "d24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+  }, 
+  {
+    "Readings": [
+      [
+        "Sat Jun  8 16:55:29 2013", 
+        333.0
+      ]
+    ], 
+    "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+  }
+2 (6 ms)
+]`
+
+`smap >select data in (now -2hours, now) where uuid="a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+http://localhost:8079/api/query?
+[
+  {
+    "Readings": [
+      [
+        "Sat Jun  8 16:50:29 2013", 
+        333.0
+      ], 
+      [
+        "Sat Jun  8 16:53:43 2013", 
+        142.0
+      ], 
+      [
+        "Sat Jun  8 16:55:23 2013", 
+        142.0
+      ], 
+      [
+        "Sat Jun  8 16:55:29 2013", 
+        333.0
+      ]
+    ], 
+    "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
+  }
+1 (5 ms)
+]`
+
+Full documentation at the location:
+
+https://code.google.com/p/smap-data/wiki/ArdQuery
+
+The query language allows you to optionally filter the time-series data before returning it to the client.
+This is similar to a "Reduce" function in a "Map-Reduce" query.
+
+For more information on ARD Operators:
+
+https://code.google.com/p/smap-data/wiki/ArdOperators
