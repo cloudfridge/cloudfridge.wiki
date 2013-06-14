@@ -84,6 +84,7 @@ ambiguity about which piece of metadata applies to a point, and it is always
 safe to re-send all metadata for a device.
 
 Metadata and Timeseries in a device Collection hierarchy:
+
     Metadata
         |
         |- SourceName
@@ -130,7 +131,7 @@ Metadata and Timeseries in a device Collection hierarchy:
 ### Data Repository HTTP API
 ARD provides an HTTP API at port 8079.
 
-`~$ curl http://ard.cloudfridge.io:8079/
+`$ curl http://ard.cloudfridge.io:8079/
 {"Contents": ["add", "api", "republish"]}`
 
 ### Top level resources
@@ -207,7 +208,7 @@ stream by specifying a uuid; that's guaranteed to match only one stream.
   }
 ]`
 
-`$ curl 'http://localhost:8079/api/data/uuid/d24325e6-1d7d-11e2-ad69-a7c2fa8dba61?starttime=1370571900000&endtime=1370714766000'
+`$ curl 'http://ard.cloudfridge.io:8079/api/data/uuid/d24325e6-1d7d-11e2-ad69-a7c2fa8dba61?starttime=1370571900000&endtime=1370714766000' | jprint
 [
   {
     "Readings": [ 
@@ -239,25 +240,22 @@ stream by specifying a uuid; that's guaranteed to match only one stream.
 To remove data use the key parameter in a POST:
 
 POST to:
-    http://service.cometa.io:8079/api/query?key=WGbzpRDwaWX60dGrIsk8RywWwHlQdG29R24B
+    `http://ard.cloudfridge.io:8079/api/query?key=aGbzpDwaWX60dGrIsk8RywWwHlQdG29R24`
 
 body:
-    delete where Path="/cloudfridge/channel10"
+    `delete where Path="/cloudfridge/Nebula-235a75b236a7c9e"`
 
 Interesting queries:
 
-$ curl http://service.cometa.io:8079/api/tags/uuid/9977b4bd-6bec-4a30-835b-86c51591a10a
+`$ curl http://ard.cloudfridge.io:8079/api/tags/uuid/9977b4bd-6bec-4a30-835b-86c51591a10a
 
-$ curl http://service.cometa.io:8079/api/data/Metadata__Device__DeviceID/235a75b236a7c9ee?startime=0&endtime=1
+$ curl http://ard.cloudfridge.io:8079/api/data/Metadata__Device__DeviceID/235a75b236a7c9ee?startime=0&endtime=1`
 
 The Archiver Daemon (ARD) HTTP API is documented at the location:
 
-
 https://code.google.com/p/smap-data/wiki/ArdApi
 
-ARD Query Language
-===
-
+### ARD Query Language
 For more complicated queries, a simple query language is available in ARD.
 
 The language supports select, delete, and set operations; there is no need to refer to particular 
@@ -266,25 +264,25 @@ default queries all public streams; the mutation operations delete and set will 
 streams where the request includes an API key.
 
 Queries can be executed in two ways:
-- as body of a POST request to http://localhost:8079/api/query
-- using the interactive tool, smap-query
+- as body of a POST request to `http://ard.cloudfridge.io:8079/api/query`
+- using the interactive tool, `smap-query`
 
 `smap >select distinct Metadata/SourceName
-http://localhost:8079/api/query?
+http://ard.cloudfridge.io:8079/api/query?
 [
   "2666 East Bayshore"
 1 (3 ms)
 ]`
 
 `smap > select distinct Metadata/Location/City
-http://localhost:8079/api/query?
+http://ard.cloudfridge.io:8079/api/query?
 [
   "Palo Alto"
 1 (5 ms)
 ]`
 
 `smap > select data before now limit 1 where Metadata/SourceName = "2666 East Bayshore"
-http://localhost:8079/api/query?
+http://ard.cloudfridge.io:8079/api/query?
 [
   {
     "Readings": [
@@ -308,7 +306,7 @@ http://localhost:8079/api/query?
 ]`
 
 `smap >select data in (now -2hours, now) where uuid="a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
-http://localhost:8079/api/query?
+http://ard.cloudfridge.io:8079/api/query?
 [
   {
     "Readings": [
