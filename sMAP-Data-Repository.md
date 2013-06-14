@@ -85,3 +85,49 @@ at multiple places, the metadata "closest" to the Timeseries (i.e., deepest in t
 Since the Metadata can only apply to actual data readings, there is never an 
 ambiguity about which piece of metadata applies to a point, and it is always 
 safe to re-send all metadata for a device.
+
+Metadata and Timeseries in a device Collection hierarchy:
+
+
+    Metadata
+        |
+        |- SourceName
+        |
+        |- Device
+        |     |- DeviceID
+        |     |- Name
+        |     |- MAC  
+        |     |- Model
+        |     |- Version
+        |
+        |- Sensor
+        |     |- SerialNumber
+        |     |- Type
+        |     |- Model  
+        |     |- Version
+        |     |- Interface
+        |
+        |- Location
+        |     |- Description
+        |     |- Street
+        |     |- City
+        |     |- State
+        |     |- Zip
+        |     |- Lat
+        |     |- Lon
+        |
+        |- Refrigerator
+        |     |- Manufacturer
+        |     |- Model
+        |     |- Type
+        |     |- Volume
+
+    Timeseries
+        |- uuid
+        |
+        |- Readings
+        |
+        |- Properties
+        |     |- Timezone
+        |     |- UnitofMeasure
+        |     |- ReadingType
