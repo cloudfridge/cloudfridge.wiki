@@ -83,7 +83,7 @@ Since the Metadata can only apply to actual data readings, there is never an
 ambiguity about which piece of metadata applies to a point, and it is always 
 safe to re-send all metadata for a device.
 
-Metadata and Timeseries in a device Collection hierarchy:
+Metadata and Timeseries in a Cloudfridge device Collection hierarchy:
 
     Metadata
         |
