@@ -138,7 +138,7 @@ ARD provides an HTTP API at port 8079.
 The two top level resources are `add` and `api`. 
 
 With a subscription API key (generated with the sMAP PowerDB2 front-end), is possible
-to post valid objects to the location: `http://ard.cloudfridge.io:8079/add/[key]'
+to post valid objects to the location: `http://ard.cloudfridge.io:8079/add/[key]`
 
 These objects should be maps whose keys are resource paths on the sMAP source, and whose values are Timeseries objects following the proper schema. 
 
