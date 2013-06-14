@@ -208,7 +208,6 @@ stream by specifying a uuid; that's guaranteed to match only one stream.
       }
     ]
 
-
     $ curl 'http://ard.cloudfridge.io:8079/api/data/uuid/d24325e6-1d7d-11e2-ad69-a7c2fa8dba61?starttime=1370571900000&endtime=1370714766000' | jprint
     [
       {
@@ -247,8 +246,8 @@ body:
 
 Relevant queries:
 
-`$ curl http://ard.cloudfridge.io:8079/api/tags/uuid/9977b4bd-6bec-4a30-835b-86c51591a10a`
-`$ curl http://ard.cloudfridge.io:8079/api/data/Metadata__Device__DeviceID/235a75b236a7c9ee?startime=0&endtime=1`
+    $ curl http://ard.cloudfridge.io:8079/api/tags/uuid/9977b4bd-6bec-4a30-835b-86c51591a10a
+    $ curl http://ard.cloudfridge.io:8079/api/data/Metadata__Device__DeviceID/235a75b236a7c9ee?startime=0&endtime=1`
 
 The Archiver Daemon (ARD) HTTP API is documented at the location:
 
@@ -266,8 +265,9 @@ Queries can be executed in two ways:
 - as body of a POST request to `http://ard.cloudfridge.io:8079/api/query`
 - using the interactive tool, `smap-query`
 
-`smap >select distinct Metadata/SourceName
-http://ard.cloudfridge.io:8079/api/query?
+    smap >select distinct Metadata/SourceName
+    http://ard.cloudfridge.io:8079/api/query?
+
 [
   "2666 East Bayshore"
 1 (3 ms)
