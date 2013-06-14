@@ -160,22 +160,50 @@ The only special tag is the uuid tag; it will return the uuid of streams matchin
 To avoid generating a huge result set, it's possible to request the tags for a particular 
 stream by specifying a uuid; that's guaranteed to match only one stream.
 
-`$ curl http://ard.cloudfridge.io:8079/api/tags/uuid/a24325e6-1d7d-11e2-ad69-a7c2fa8dba6a
+`$ curl http://ard.cloudfridge.io:8079/api/tags/uuid/81bba727-36b1-49e8-9489-7cb3682cc963 | jprint
 [
   {
     "Metadata": {
-      "Location": {
-        "City": "Palo Alto"
+      "Device": {
+        "DeviceID": "235a75b236a7c9ee", 
+        "MAC": "0c2a69000810", 
+        "Model": "Nebula", 
+        "Name": "Beverage Air Cooler", 
+        "Version": "0.3"
       }, 
-      "Source Name": "Office Fridge1"
+      "Location": {
+        "City": "Palo Alto", 
+        "Description": "Office Palo Alto", 
+        "Lat": "37.444889", 
+        "Lon": "-122.118124", 
+        "State": "CA", 
+        "Street": "2666 East Bayshore Rd", 
+        "Zip": "94303"
+      }, 
+      "Refrigerator": {
+        "Manufacturer": "Beverage Air", 
+        "Method": "Factory", 
+        "Model": "UCR27A", 
+        "Power": "1/6", 
+        "Type": "cooler", 
+        "Volume": "7.3"
+      }, 
+      "Sensor": {
+        "Interface": "Built-in", 
+        "Model": "HIH-5030", 
+        "SerialNumber": "235a75b236a7c9ee", 
+        "Type": "ambient humidity", 
+        "Version": "1.0"
+      }, 
+      "SourceName": "Ambient Humidity"
     }, 
-    "Path": "/cloudfridge/channel0", 
+    "Path": "/cloudfridge/Nebula-235a75b236a7c9ee/ambient_humidity", 
     "Properties": {
       "ReadingType": "double", 
       "Timezone": "America/Los_Angeles", 
-      "UnitofMeasure": "Watt"
+      "UnitofMeasure": "Percent"
     }, 
-    "uuid": "a24325e6-1d7d-11e2-ad69-a7c2fa8dba6a"
+    "uuid": "81bba727-36b1-49e8-9489-7cb3682cc963"
   }
 ]`
 
