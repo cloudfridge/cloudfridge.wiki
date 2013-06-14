@@ -261,15 +261,14 @@ table since there is only one flat datastore. The select operation may be perfor
 default queries all public streams; the mutation operations delete and set will only operate on 
 streams where the request includes an API key.
 
-Queries can be executed in two ways:
-- as body of a POST request to `http://ard.cloudfridge.io:8079/api/query`
-- using the interactive tool, `smap-query`
+Queries can be executed in two ways: 1) as body of a POST request to `http://ard.cloudfridge.io:8079/api/query`; 2) using the interactive tool, `smap-query`
 
     smap >select distinct Metadata/SourceName
     http://ard.cloudfridge.io:8079/api/query?
 
-[
-  "2666 East Bayshore"
+    [
+ 
+`     "2666 East Bayshore"
 1 (3 ms)
 ]`
 `smap > select distinct Metadata/Location/City
