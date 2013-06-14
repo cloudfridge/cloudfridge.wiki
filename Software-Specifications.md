@@ -1,7 +1,7 @@
 # Software Specifications
 
 ## Overall Architecture
-Cloudfridge software architecture is based on the choice to have in the cloud infrastructure all the heavy lifting and computational power of the system. The cloud software is structured in four components, each of a certain complexity but each of them capable of being distributed on a number of server, and even on multiple instances like in the case of the Kernel OS.
+Cloudfridge software architecture is based on the choice of having in the cloud infrastructure all the heavy lifting and computational power of the system. The cloud software is structured in four main components, each of a certain complexity but all capable of being distributed on a number of server, and even on a cluster of multiple EC2 instances like in the case of the Kernel OS.
 
 On the other hand, the embedded software in the hardware devices used at the premises used to control and monitor the refrigeration equipment, is limited to provide efficient communication with the cloud infrastructure and nothing else.
 
