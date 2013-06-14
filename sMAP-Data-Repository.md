@@ -273,14 +273,12 @@ http://ard.cloudfridge.io:8079/api/query?
   "2666 East Bayshore"
 1 (3 ms)
 ]`
-
 `smap > select distinct Metadata/Location/City
 http://ard.cloudfridge.io:8079/api/query?
 [
   "Palo Alto"
 1 (5 ms)
 ]`
-
 `smap > select data before now limit 1 where Metadata/SourceName = "2666 East Bayshore"
 http://ard.cloudfridge.io:8079/api/query?
 [
@@ -304,9 +302,7 @@ http://ard.cloudfridge.io:8079/api/query?
   }
 2 (6 ms)
 ]`
-
-`smap >select data in (now -2hours, now) where uuid="a24325e6-1d7d-11e2-ad69-a7c2fa8dba61"
-http://ard.cloudfridge.io:8079/api/query?
+`smap >select data in (now -2hours, now) where uuid="a24325e6-1d7d-11e2-ad69-a7c2fa8dba61" http://ard.cloudfridge.io:8079/api/query?
 [
   {
     "Readings": [
