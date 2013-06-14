@@ -241,14 +241,12 @@ To remove data use the key parameter in a POST:
 
 POST to:
     `http://ard.cloudfridge.io:8079/api/query?key=aGbzpDwaWX60dGrIsk8RywWwHlQdG29R24`
-
 body:
     `delete where Path="/cloudfridge/Nebula-235a75b236a7c9e"`
 
 Relevant queries:
 
 `$ curl http://ard.cloudfridge.io:8079/api/tags/uuid/9977b4bd-6bec-4a30-835b-86c51591a10a`
-
 `$ curl http://ard.cloudfridge.io:8079/api/data/Metadata__Device__DeviceID/235a75b236a7c9ee?startime=0&endtime=1`
 
 The Archiver Daemon (ARD) HTTP API is documented at the location:
