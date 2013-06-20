@@ -10,3 +10,6 @@ On the other hand, the cloud software used in Cloudfridge is quite sophisticated
 * [_sMAP Archiver_ Data Repository, sensor readings and devices metadata](https://github.com/cloudfridge/cloudfridge/wiki/sMAP-Data-Repository)
 * _Astro_ the Cloudfridge OS Kernel for operating refrigeration systems
 * _Stardome_ Web Application Server and hosting the Cloudfridge Development Console
+
+## Architecture Diagram
+![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/cloudfridge-sw-architecture.png)
