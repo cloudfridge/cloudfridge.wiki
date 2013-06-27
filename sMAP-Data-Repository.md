@@ -131,7 +131,7 @@ Metadata and Timeseries in a Cloudfridge device Collection hierarchy:
         |     |- UnitofMeasure
         |     |- ReadingType
 
-SourceName
+    SourceName
          |- evaporator_temperature
          |- cabin_temperature
          |- cabin_humidity
