@@ -95,13 +95,16 @@ Metadata and Timeseries in a Cloudfridge device Collection hierarchy:
         |     |- MAC  
         |     |- Model
         |     |- Version
+        |     |- Power
         |
         |- Sensor
-        |     |- SerialNumber
-        |     |- Type
-        |     |- Model  
-        |     |- Version
+        |     |- Model 
+        |     |- SerialNumber 
         |     |- Interface
+        |     |- Channel
+        |
+        |- Actuator
+        |     |- Channel
         |
         |- Location
         |     |- Description
@@ -127,6 +130,23 @@ Metadata and Timeseries in a Cloudfridge device Collection hierarchy:
         |     |- Timezone
         |     |- UnitofMeasure
         |     |- ReadingType
+
+SourceName
+         |- evaporator_temperature
+         |- cabin_temperature
+         |- cabin_humidity
+         |- ambient_temperature
+         |- ambient_humidity
+         |- compressor_power
+         |- fan_power
+         |- defrost_power
+         |- light_power
+         |- total_power
+         |- door_counter
+         |- compressor_relay
+         |- fan_relay
+         |- defrost_relay
+         |- aux_relay
 
 ### Data Repository HTTP API
 ARD provides an HTTP API at port 8079.
