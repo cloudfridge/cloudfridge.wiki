@@ -120,6 +120,10 @@ Metadata and Timeseries in a Cloudfridge device Collection hierarchy:
         |     |- Model
         |     |- Type
         |     |- Volume
+        |     |
+        |- User
+        |     |- Name
+        |     |- Email
 
     Timeseries
         |- uuid
