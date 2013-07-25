@@ -25,6 +25,10 @@ Dimensions: 50.80 x 38.10 mm
 
 [Download PDF](https://raw.github.com/cloudfridge/cloudfridge/master/docs/stardust-pcb-v1-0.pdf)
 
+##Stardust Picture
+
+![Board](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Stardust.png)
+
 ## Board connector pinout
 <table>
  <tr><td>
