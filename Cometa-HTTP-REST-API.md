@@ -10,19 +10,21 @@ A response to a API request is a hash containing at least the response code. If 
 
 ###Subscribe
 
-    GET /subscribe?<device_id>&<device_key>[&<platform]
+    GET /subscribe?<app_name>&<app_key>&<device_id>[&<platform]
 
 Parameters:
 
 * device\_id - the unique device ID (max 32 characters)
-* device\_key - the device authentication key
+* app\_name - the application name
+* app\_key - the application authentication key
 * platform - (optional) an information string used to identify the device type (max 64 characters)
 
 Successful response:
 
 	{
 		"status": "200",
-		"heartbeat": "60"
+		"heartbeat": "60",
+                "epoch": "1376696796"
 	}
 
 If the device is successfully subscribed, in the response hash there is a heartbeat frequency in seconds for the device. This is only a hint and devices can decide whether to use it or to ignore it. The HTTP connection is reverted and persisted.
