@@ -24,7 +24,7 @@ Successful response:
 	{
 		"status": "200",
 		"heartbeat": "60",
-                "epoch": "1376696796"
+		"epoch": "1376696796",
 	}
 
 If the device is successfully subscribed, in the response hash there is a heartbeat frequency in seconds for the device. This is only a hint and devices can decide whether to use it or to ignore it. The HTTP connection is reverted and persisted.
