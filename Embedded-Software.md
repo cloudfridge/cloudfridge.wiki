@@ -118,7 +118,7 @@ An example of sensor's metadata, as stored in the [Archiver Data Repository ARD]
 
 The corresponding entry in the configuration object, as stored in the Redshift DCT is:
 
-  {
+    {
         "type": "sensor", 
         "name": "cabin_temperature", 
         "uuid": "98ef8bb1-1052-4b3f-8459-164ec156a1a8", 
