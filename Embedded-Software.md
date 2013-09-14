@@ -66,6 +66,73 @@ Similarly, the following command returns the current configuration object:
 
 `{"get":"config"}`
 
+    {
+        "status": "200", 
+        "device": "100003", 
+        "reply": {
+            "config": [
+                {
+                    "type": "actuator", 
+                    "name": "compressor_relay", 
+                    "uuid": "c1adcd29-8fab-48c3-b43e-444b3e3cc681", 
+                    "channel": "1"
+                }, 
+                {
+                    "type": "sensor", 
+                    "name": "evaporator_temperature", 
+                    "uuid": "bddfcf20-378e-4c7a-91f6-0fc9400b8d7c", 
+                    "interface": "1-Wire", 
+                    "serial": "10b94d890208001c", 
+                    "model": "T-Sensor"
+                }, 
+                {
+                    "type": "sensor", 
+                    "name": "fan_power", 
+                    "uuid": "6ee67972-3dee-4ae9-a8f2-dcb9772dbf97", 
+                    "interface": "Built-in", 
+                    "channel": "2"
+                }, 
+                {
+                    "type": "sensor", 
+                    "name": "cabin_temperature", 
+                    "uuid": "98ef8bb1-1052-4b3f-8459-164ec156a1a8", 
+                    "interface": "1-Wire", 
+                    "serial": "10e250890208005a", 
+                    "model": "T-Sensor"
+                }, 
+                {
+                    "type": "sensor", 
+                    "name": "ambient_humidity", 
+                    "uuid": "922417d4-bb1c-4edd-8e1d-712d89dee63f", 
+                    "interface": "1-Wire", 
+                    "serial": "26cb5236010000fa", 
+                    "model": "TH-Sensor"
+                }, 
+                {
+                    "type": "sensor", 
+                    "name": "compressor_power", 
+                    "uuid": "96cda2c3-2f25-4bbb-b941-7ce06ed26e9f", 
+                    "interface": "Built-in", 
+                    "channel": "1"
+                }, 
+                {
+                    "type": "sensor", 
+                    "name": "ambient_temperature", 
+                    "uuid": "7427f21e-7fd3-4f09-b6fe-1e542d4459a0", 
+                    "interface": "1-Wire", 
+                    "serial": "26cb5236010000fa", 
+                    "model": "TH-Sensor"
+                }, 
+                {
+                    "type": "actuator", 
+                    "name": "fan_relay", 
+                    "uuid": "faa8939b-1538-4455-b14a-ed7c22cf17a2", 
+                    "channel": "2"
+                }
+            ]
+        }
+    }
+
 ### Metadata and Configuration
 
 An example of sensor's metadata, as stored in the [Archiver Data Repository ARD](https://github.com/cloudfridge/cloudfridge/wiki/sMAP-Data-Repository), and specifying a sensor is:
