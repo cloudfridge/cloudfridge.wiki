@@ -202,6 +202,10 @@ A remote get command receives sensors or relay state information in the reply:
 
 ![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-5.png)
 
+All get commands have the same syntax:
+
+`{"get":"<sensor_or_actuator>"}`
+
 Each entry in the Device Metadata and therefore in the Redshift configuration, can be used as parameter of the get command. While a sensor will return an actual reading, a relay will return 0 if it is in the "OFF" position and 1 when is "ON".
 
 List of sensors:
@@ -318,4 +322,30 @@ In addition to the sensors and actuators commands, the following two get command
 
 ### Set Commands
 
+The set commands are used to set an actuator to be ON or OFF.
+
 ![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-4.png)
+
+All set commands have the same syntax:
+
+`{"set":"<actuator>", "value":"[ON | OFF]"}`
+
+List of actuators:
+
+- compressor_relay
+- fan_relay
+- defrost_relay
+- aux_relay
+
+A special set command is the all command:
+
+`{"set":"relays_all", "value":"off"}`
+
+    {
+        "status": "200", 
+        "device": "100003", 
+        "reply": {
+            "relays_all": "OFF"
+        }
+    }
+
