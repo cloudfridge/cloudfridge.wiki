@@ -135,7 +135,119 @@ A remote get command receives sensors or relay state information in the reply:
 
 ![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-5.png)
 
-Each entry in the Device Metadata and therefore in the Redshift configuration, can be used as parameter of the get command.
+Each entry in the Device Metadata and therefore in the Redshift configuration, can be used as parameter of the get command. While a sensor will return an actual reading, a relay will return 0 if it is in the "OFF" position and 1 when is "ON".
+
+List of sensors:
+- cabin_temperature
+- evaporator_temperature
+- ambient_temperature
+- ambient_humidity
+- compressor_power
+- fan_power
+- defrost_power
+- light_power
+- total_power
+- door_counter
+- cabin_humidity
+- compressor_relay
+- fan_relay
+- defrost_relay
+- aux_relay
+
+In addition to the sensors and actuators commands, the following two get commands are also implemented:
+
+`{"get":"status"}`
+
+    {
+        "status": "200", 
+        "device": "100003", 
+        "reply": {
+            "status": "OK", 
+            "description": "Device connected", 
+            "systime": "1379194363"
+        }
+    }
+
+`{"get":"all"}`
+
+    {
+        "status": "200", 
+        "device": "100003", 
+        "reply": {
+            "/cloudfridge/100003/evaporator_temperature": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        14.31
+                    ]
+                ], 
+                "uuid": "bddfcf20-378e-4c7a-91f6-0fc9400b8d7c"
+            }, 
+            "/cloudfridge/100003/fan_power": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        0
+                    ]
+                ], 
+                "uuid": "6ee67972-3dee-4ae9-a8f2-dcb9772dbf97"
+            }, 
+            "/cloudfridge/100003/cabin_temperature": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        22.38
+                    ]
+                ], 
+                "uuid": "98ef8bb1-1052-4b3f-8459-164ec156a1a8"
+            }, 
+            "/cloudfridge/100003/ambient_humidity": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        33.53
+                    ]
+                ], 
+                "uuid": "922417d4-bb1c-4edd-8e1d-712d89dee63f"
+            }, 
+            "/cloudfridge/100003/compressor_power": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        0
+                    ]
+                ], 
+                "uuid": "96cda2c3-2f25-4bbb-b941-7ce06ed26e9f"
+            }, 
+            "/cloudfridge/100003/ambient_temperature": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        24.47
+                    ]
+                ], 
+                "uuid": "7427f21e-7fd3-4f09-b6fe-1e542d4459a0"
+            }, 
+            "/cloudfridge/100003/compressor_relay": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        0
+                    ]
+                ], 
+                "uuid": "c1adcd29-8fab-48c3-b43e-444b3e3cc681"
+            }, 
+            "/cloudfridge/100003/fan_relay": {
+                "Readings": [
+                    [
+                        1379194446000, 
+                        0
+                    ]
+                ], 
+                "uuid": "faa8939b-1538-4455-b14a-ed7c22cf17a2"
+            }
+        }
+    }
 
 ### Set Commands
 
