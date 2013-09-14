@@ -28,7 +28,7 @@ While commands are typically issued directly by AstroOS or Stardome, the Device 
 ### Configuration 
 The configuration record is stored in the DCT and loaded at boot time. It contains a JSON object specifying the [device profile](https://github.com/cloudfridge/cloudfridge/wiki/sMAP-Data-Repository#device-profile) and how sensors and relays are associated to a symbolic name. 
 
-The configuration object is an array of JSON objects, with one entry for each physical entity (sensor or actuator) that has a format exemplified by the following object:
+The configuration object is an array of JSON objects, with one entry for each physical entity (sensor or actuator) that has a format exemplified by the following object (one entry in the array):
 
     {
         "type": "sensor", 
@@ -45,7 +45,7 @@ The Device Console allows to enter a configuration using intuitive names and sel
 
 Upon reception the Redshift embedded software updates its own DCT and internal configuration object. The DCT is persisted in the MCU internal flash memory.
 
-One special command is used to list the serial numbers of all 1-Wire devices connected to the bus:
+A special command is used to obtain the serial numbers of all 1-Wire devices connected to the bus:
 
 `{"get":"1wire"}`
 
@@ -65,6 +65,67 @@ The command returns the serial numbers of the 1-Wire devices connected:
 Similarly, the following command returns the current configuration object:
 
 `{"get":"config"}`
+
+### Metadata and Configuration
+
+An example of sensor's metadata, as stored in the [Archiver Data Repository ARD](https://github.com/cloudfridge/cloudfridge/wiki/sMAP-Data-Repository), and specifying a sensor is:
+
+    {
+        "Path": "/cloudfridge/100003/cabin_temperature", 
+        "uuid": "98ef8bb1-1052-4b3f-8459-164ec156a1a8", 
+        "Properties": {
+            "Timezone": "America/Los_Angeles", 
+            "UnitofMeasure": "Deg C", 
+            "ReadingType": "double"
+        }, 
+        "Metadata": {
+            "SourceName": "cabin_temperature", 
+            "User": {
+                "Name": "Marco Graziano", 
+                "Email": "marco@visiblenergy.com"
+            }, 
+            "Device": {
+                "MAC": "00:09:84:10:00:03", 
+                "Version": "1.0", 
+                "Model": "Redshift", 
+                "DeviceID": "100003", 
+                "Name": "Lab Testbench"
+            }, 
+            "Sensor": {
+                "Interface": "1-Wire", 
+                "Model": "T-Sensor", 
+                "SerialNumber": "10e250890208005a", 
+                "Channel": "N/A"
+            }, 
+            "Refrigerator": {
+                "Volume": "1", 
+                "Model": "Test Bench", 
+                "Type": "Reach-in Cooler", 
+                "Power": "1/2", 
+                "Manufacturer": "Visible Energy"
+            }, 
+            "Location": {
+                "City": "Palo Alto", 
+                "Description": "Office", 
+                "Zip": "94303", 
+                "Lon": "-122.118124", 
+                "State": "California", 
+                "Street": "2666 East Bayshore Road, Suite A", 
+                "Lat": "37.444889"
+            }
+        }
+    }
+
+The corresponding entry in the configuration object, as stored in the Redshift DCT is:
+
+  {
+        "type": "sensor", 
+        "name": "cabin_temperature", 
+        "uuid": "98ef8bb1-1052-4b3f-8459-164ec156a1a8", 
+        "interface": "1-Wire", 
+        "serial": "10e250890208005a", 
+        "model": "T-Sensor"
+    }
 
 ### Get Commands
 
