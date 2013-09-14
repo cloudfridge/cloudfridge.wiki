@@ -2,8 +2,13 @@
 
 ## Main Functions
 Redshift embedded software is structured to perform the following functions:
-* acquire and store the WiFi parameters configuration
-* create and maintain a (secure) persistent connection with the Cometa backend
-* execute remote commands to get and set board's attributes or properties
+* Acquire and store the WiFi parameters configuration
+* Create and maintain a (secure) persistent connection with the _Cometa_ backend
+* Execute remote commands to get and set board's attributes or properties
 
+In "factory settings" the board starts as a WiFi access point with the "Stardust Config" network name. After connecting to the board using a WiFi enabled client device, the setup page is accessible with a browser. To connect to the board it is possible to setup the WiFi configuration parameters using [WPS] (http://en.wikipedia.org/wiki/Wi-Fi_Protected_Setup) or by selecting the network name from a list and entering the network password.
 
+## Remote Commands
+Configuration ("config", "1wire")
+Get
+Set
