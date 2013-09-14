@@ -43,14 +43,13 @@ The Device Console allows to enter a configuration using intuitive names and sel
 
 ![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-2.png)
 
-Upon reception the Redshift embedded software updates its own DCT and internal configuration record.
+Upon reception the Redshift embedded software updates its own DCT and internal configuration object. The DCT is persisted in the MCU internal flash memory.
 
 One special command is used to list the serial numbers of all 1-Wire devices connected to the bus:
 
 `{"get":"1wire"}`
 
 The command returns the serial numbers of the 1-Wire devices connected:
-
     {
         "status": "200", 
         "device": "100007", 
@@ -62,6 +61,10 @@ The command returns the serial numbers of the 1-Wire devices connected:
             ]
     }
 
+Similarly, the following command returns the current configuration object:
 
-### Get
-### Set
+`{"get":"config"}`
+
+### Get Commands
+
+### Set Commands
