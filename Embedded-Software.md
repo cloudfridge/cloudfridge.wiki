@@ -50,6 +50,7 @@ One special command is used to list the serial numbers of all 1-Wire devices con
 `{"get":"1wire"}`
 
 The command returns the serial numbers of the 1-Wire devices connected:
+
     {
         "status": "200", 
         "device": "100007", 
