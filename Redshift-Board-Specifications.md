@@ -4,6 +4,8 @@ The Redshift board is the control, power measurement and sensing hardware for Cl
 
 Redshift has the ability to control and monitor four independent electric loads, and to monitor an additional two loads. It is also used to acquire data from temperature, humidity and door opening sensors, and to accommodate for other kind of sensors for future experimentations.
 
+[Board Schematics](https://raw.github.com/cloudfridge/cloudfridge/master/docs/redshift-schematics.pdf)
+
 ## Main Features
 
 * 2 independent 40 A max, controlled and metered electric loads 24 VAC to 120 VAC 
