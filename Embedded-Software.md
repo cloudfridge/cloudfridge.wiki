@@ -116,7 +116,7 @@ An example of sensor's metadata, as stored in the [Archiver Data Repository ARD]
         }
     }
 
-The corresponding entry in the configuration object, as stored in the Redshift DCT is:
+The corresponding entry in the configuration object stored in the Redshift DCT is:
 
     {
         "type": "sensor", 
@@ -127,6 +127,13 @@ The corresponding entry in the configuration object, as stored in the Redshift D
         "model": "T-Sensor"
     }
 
+The embedded software is only aware of the presence of the sensor and only the relevant metadata are included in the configuration: the sensor uuid identified a data source and it is used when posting data upstream to the sMAP Data Repository; the remaining information is needed by the low-level driver to access the sensor (interface type, serial number, model name).
+
 ### Get Commands
 
+
+![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-5.png)
+
 ### Set Commands
+
+![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-4.png)
