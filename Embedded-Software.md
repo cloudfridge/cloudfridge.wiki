@@ -337,7 +337,7 @@ List of actuators:
 - defrost_relay
 - aux_relay
 
-A special set command is the all command:
+A special _set a;;_ command is also implemented:
 
 `{"set":"relays_all", "value":"off"}`
 
