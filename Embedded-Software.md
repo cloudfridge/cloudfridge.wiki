@@ -131,8 +131,11 @@ The embedded software is only aware of the presence of the sensor and only the r
 
 ### Get Commands
 
+A remote get command receives sensors or relay state information in the reply:
 
 ![Diagram](https://raw.github.com/cloudfridge/cloudfridge/master/docs/Device-Console-5.png)
+
+Each entry in the Device Metadata and therefore in the Redshift configuration, can be used as parameter of the get command.
 
 ### Set Commands
 
