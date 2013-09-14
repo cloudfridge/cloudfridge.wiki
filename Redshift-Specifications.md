@@ -1,6 +1,6 @@
 # Redshift Specifications
 
-The Redshift board is the control, power measurement and sensing hardware for Cloudfridge, and it is used in combination with the CPU and WiFi Communication board [Stardust](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications) as well as external sensors.
+The Redshift board is the control, power measurement and sensing hardware for Cloudfridge, and it incorporates the CPU and WiFi Communication board [Stardust](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications) and it is used in combination with  external sensors.
 
 Redshift has the ability to control and monitor four independent electric loads, and to monitor an additional two loads. It is also used to acquire data from temperature, humidity and door opening sensors, and to accommodate for other kind of sensors for future experimentations.
 
@@ -16,13 +16,13 @@ Redshift has the ability to control and monitor four independent electric loads,
 * On-board power supply (1 A)
 * 30-pin Stardust connector
 
-The Redshift board is powered by a single 110 VAC circuit. 
+The Redshift board is connected to the mains, and it is powered by a single 110 VAC circuit.
 
 ### Power and Meters
 
-Power is provided to 4 independent metered circuits that are also controlled by the on-board relays. Current is measured on these 4 circuits by a hall-effect current sensor, built into the board. These 4 circuits are meant to provide power to the refrigeration system components: compressor and condensing unit, evaporator fan, defrost unit, and for an additional compressor or another electric load.
+Power is provided to 4 independent metered circuits that are also controlled by the on-board relays. Current is measured on these 4 circuits by a hall-effect current sensor, built into the board. These 4 circuits are meant to be the power source for all the refrigeration system components: compressor and condensing unit, evaporator fan, defrost unit, and for an additional compressor or another electric load.
 
-The two additional power meters can be used to acquire total power consumption of the system to take in account of lights or other power usage that is not metered individually, or to acquire power usage of other electric load external to the refrigeration system.
+The two additional power meters can be used to acquire total power consumption of the system to take in account of lights or other power usage that is not metered individually, or to acquire power usage of other electric loads external to the refrigeration system.
 
 ### Sensors
 
@@ -38,4 +38,3 @@ Two door opening sensors are connected when available, to the GPIO inputs of the
 
 ### Redshift Picture
 ![Picture](https://raw.github.com/cloudfridge/cloudfridge/master/docs//Redshift.jpg)
-
