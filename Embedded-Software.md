@@ -156,7 +156,7 @@ List of sensors:
 
 In addition to the sensors and actuators commands, the following two get commands are also implemented:
 
-`{"get":"status"}`
+`{"get":"status"}` that returns a board status:
 
     {
         "status": "200", 
@@ -168,7 +168,7 @@ In addition to the sensors and actuators commands, the following two get command
         }
     }
 
-`{"get":"all"}`
+`{"get":"all"}` that returns a reading of all sensors and actuators in the format used to send data to the sMAP Data Repository:
 
     {
         "status": "200", 
