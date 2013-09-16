@@ -1,6 +1,6 @@
 ### [Hardware Specifications](https://github.com/cloudfridge/cloudfridge/wiki/Hardware-Specifications)
 * [_Stardust_ CPU and Communication Board](https://github.com/cloudfridge/cloudfridge/wiki/Stardust-Specifications)
-* [_Redshift_ Control and Sensing Board](https://github.com/cloudfridge/cloudfridge/wiki/Redshift-Specifications)
+* [_Redshift_ Control and Sensing Board](https://github.com/cloudfridge/cloudfridge/wiki/Redshift-Board-Specifications)
 
 ### [Software Specifications](https://github.com/cloudfridge/cloudfridge/wiki/Software-Specifications)
 * [Embedded Software](https://github.com/cloudfridge/cloudfridge/wiki/Embedded-Software)
