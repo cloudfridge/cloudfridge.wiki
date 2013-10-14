@@ -7,6 +7,7 @@ Redshift embedded software is structured to perform the following functions:
 * Acquire and store the WiFi parameters configuration
 * Create and maintain a (secure) persistent connection with the _Cometa_ backend
 * Execute remote commands to get and set board's attributes or properties
+* Cyclic upload of sensor reading to the sMAP Archiver Data Repository
 
 In _factory settings_ the board starts as a WiFi access point with the _Stardust Config_ network name. After connecting to the board using a WiFi enabled client device, the setup page is accessible with a browser. To connect to the board it is possible to setup the WiFi configuration parameters using [WPS] (http://en.wikipedia.org/wiki/Wi-Fi_Protected_Setup) or by selecting the network name from a list and entering the network password.
 
@@ -239,7 +240,7 @@ In addition to the sensors and actuators commands, the following two get command
         }
     }
 
-`{"get":"all"}` that returns a reading of all sensors and actuators in the format used to send data to the sMAP Data Repository:
+`{"get":"all"}` that returns a reading of all sensors and actuators in the format used to upload data to the sMAP Data Repository:
 
     {
         "status": "200", 
@@ -349,3 +350,47 @@ A special _set all_ command is also implemented:
         }
     }
 
+## sMAP Data Upload
+
+The cyclic data upload consist of a JSON object reporting readings from all the sensors in the current configuration record, the UUID of the sensor and a timestamp for each data source, according to the data format accepted by the sMAP Data Archiver.
+
+Example of JSON object uploaded by the software:
+
+    {
+        "/cloudfridge/100002/ambient_temperature":{
+            "Readings":[[1381781174000, 23.41]],
+            "uuid":"1845787b-678a-4379-ad96-b61d5e834325"
+        },
+        "/cloudfridge/100002/compressor_power":{
+            "Readings":[[1381781174000,0.00]],
+            "uuid":"ce5e5fa6-cb00-486d-9d91-e2726872c519"
+        },
+        "/cloudfridge/100002/door_counter":{
+            "Readings":[[1381781174000,1]],
+            "uuid":"6714498f-7474-4064-b362-4a776186a568"
+        },
+        "/cloudfridge/100002/cabin_temperature":{
+            "Readings":[[1381781174000,3.84]],
+            "uuid":"788d6e42-2341-4e76-bed7-777e0ab9307a"
+        },
+        "/cloudfridge/100002/ambient_humidity":{
+            "Readings":[[1381781174000,23.79]],
+            "uuid":"f41f9d5d-c733-4472-b6e8-19c9e45d4662"
+        },
+        "/cloudfridge/100002/cabin_humidity":{
+            "Readings":[[1381781174000,72.47]],
+            "uuid":"085d6230-fc2a-415a-98dc-72c8f0353551"
+        },
+        "/cloudfridge/100002/fan_power":{
+            "Readings":[[1381781174000,173.00]],
+            "uuid":"17f1bdc0-9dac-4ee7-a8a0-bcd5ce0efd79"
+        },
+        "/cloudfridge/100002/fan_relay":{
+            "Readings":[[1381781174000,1]],
+            "uuid":"a148d069-a87a-4af8-846e-472a9b8dac4a"
+        },
+        "/cloudfridge/100002/compressor_relay":{
+            "Readings":[[1381781174000,0]],
+            "uuid":"ae833e4a-3bb0-47ac-b125-b66d94105cdd"
+        }
+    }
