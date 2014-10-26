@@ -176,6 +176,35 @@ ARD will return an HTTP 200 OK code if the data and tags were successfully enter
 `$ curl http://ard.cloudfridge.io:8079/api
 {"Contents": ["streams", "query", "data", "next", "prev", "tags", "operators"]}`
 
+### Posting data from devices to ARD
+POST http://ard.cloudfridge.io:8079/add/[KEY]
+
+This is the standard body for one measurement:
+{
+"/cloudfridge/100007/ambient_humidity": {
+            "Readings": [
+                [
+                    1412022000100, 
+                    41.05
+                ]
+            ], 
+            "uuid": "5d0ae431-d9b1-4772-99a2-2ce082d21122"
+        }
+}
+
+This is perfectly acceptable too:
+{
+"ambient_humidity": {
+            "Readings": [
+                [
+                    1412022000500, 
+                    41.05
+                ]
+            ], 
+            "uuid": "5d0ae431-d9b1-4772-99a2-2ce082d21122"
+        }
+}
+
 ### ARD Query API
 The query resource is used to discover what tags are present and their values. Called with no arguments, 
 it returns a list of distinct tags which are known about. If one of those tag values is 
