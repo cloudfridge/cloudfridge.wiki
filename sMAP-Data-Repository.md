@@ -180,6 +180,8 @@ ARD will return an HTTP 200 OK code if the data and tags were successfully enter
 POST http://ard.cloudfridge.io:8079/add/[KEY]
 
 This is the standard body for one measurement:
+
+
 {
 "/cloudfridge/100007/ambient_humidity": {
             "Readings": [
@@ -192,7 +194,10 @@ This is the standard body for one measurement:
         }
 }
 
+
 This is perfectly acceptable too:
+
+
 {
 "ambient_humidity": {
             "Readings": [
