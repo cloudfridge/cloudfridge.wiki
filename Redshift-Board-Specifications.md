@@ -35,10 +35,3 @@ Two door opening sensors are connected when available, to the GPIO inputs of the
 
 ### Redshift Picture
 ![Picture](https://raw.github.com/cloudfridge/cloudfridge/master/docs//Redshift.jpg)
-
-### Downloads
-[Board Schematics](https://raw.github.com/cloudfridge/cloudfridge/master/docs/redshift-schematics.pdf)
-
-[Board PCB](https://raw.github.com/cloudfridge/cloudfridge/master/docs/redshift-pcb.pdf)
-
-[Board BOM](https://raw.github.com/cloudfridge/cloudfridge/master/docs/redshift-BOM.xls)
